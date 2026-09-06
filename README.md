@@ -3,11 +3,12 @@
 ### Part 1: Setup aur API Function (`ask_ai`)
 
 ```python
+import os
 import json
 
 ```
 
-> **Line 1:** Python ki built-in `json` module ko import karta hai, jo Python data (dictionaries/lists) ko JSON string mein badalne aur JSON ko waapas Python data mein convert karne ke kaam aata hai.
+> **Line 1:** Python ki built-in `os` aur `json` modules ko import karta hai.
 
 ```python
 import urllib.request
@@ -17,11 +18,11 @@ import urllib.request
 > **Line 2:** `urllib.request` module import karta hai, jo bina kisi external library ke Python ke zariye internet par HTTP/HTTPS requests bhejne mein madad karta hai.
 
 ```python
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+API_KEY = os.environ.get("GEMINI_API_KEY")
 
 ```
 
-> **Line 3:** Ek variable `API_KEY` banata hai jisme Google Gemini API ko access karne ki secret authentication key store hoti hai.
+> **Line 3:** Environment variable `GEMINI_API_KEY` se secret authentication key securely load karta hai.
 
 ```python
 MODEL = "gemini-3.6-flash"
@@ -179,10 +180,11 @@ while True:
 
 ```
 
+import os
 import json
 import urllib.request
 
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+API_KEY = os.environ.get("GEMINI_API_KEY")
 MODEL = "gemini-3.6-flash"
 
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
