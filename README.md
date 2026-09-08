@@ -10,18 +10,19 @@ import json
 > **Line 1:** Python ki built-in `json` module ko import karta hai, jo Python data (dictionaries/lists) ko JSON string mein badalne aur JSON ko waapas Python data mein convert karne ke kaam aata hai.
 
 ```python
+import os
 import urllib.request
 
 ```
 
-> **Line 2:** `urllib.request` module import karta hai, jo bina kisi external library ke Python ke zariye internet par HTTP/HTTPS requests bhejne mein madad karta hai.
+> **Line 2:** `os` aur `urllib.request` modules ko import karta hai. `os` environment variable read karne ke liye aur `urllib.request` HTTP requests bhejne ke liye.
 
 ```python
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 ```
 
-> **Line 3:** Ek variable `API_KEY` banata hai jisme Google Gemini API ko access karne ki secret authentication key store hoti hai.
+> **Line 3:** `API_KEY` variable mein `os.environ.get("GEMINI_API_KEY", "")` se Gemini API key safely environment variable se read karta hai.
 
 ```python
 MODEL = "gemini-3.6-flash"
@@ -177,12 +178,12 @@ while True:
 
 # full code of AI
 
-```
-
+```python
 import json
+import os
 import urllib.request
 
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = "gemini-3.6-flash"
 
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
@@ -220,6 +221,4 @@ while True:
         print("AI:", ask_ai(question))
     except Exception as e:
         print("Error:", e)
-
-
 ```
