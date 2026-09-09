@@ -10,18 +10,25 @@ import json
 > **Line 1:** Python ki built-in `json` module ko import karta hai, jo Python data (dictionaries/lists) ko JSON string mein badalne aur JSON ko waapas Python data mein convert karne ke kaam aata hai.
 
 ```python
+import os
+
+```
+
+> **Line 2:** `os` module import karta hai environment variables access karne ke liye.
+
+```python
 import urllib.request
 
 ```
 
-> **Line 2:** `urllib.request` module import karta hai, jo bina kisi external library ke Python ke zariye internet par HTTP/HTTPS requests bhejne mein madad karta hai.
+> **Line 3:** `urllib.request` module import karta hai, jo bina kisi external library ke Python ke zariye internet par HTTP/HTTPS requests bhejne mein madad karta hai.
 
 ```python
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+API_KEY = os.getenv("GEMINI_API_KEY")
 
 ```
 
-> **Line 3:** Ek variable `API_KEY` banata hai jisme Google Gemini API ko access karne ki secret authentication key store hoti hai.
+> **Line 4:** Environment variable `GEMINI_API_KEY` se secret authentication key read karta hai taaki hardcoded secrets se bacha ja sake.
 
 ```python
 MODEL = "gemini-3.6-flash"
@@ -180,9 +187,10 @@ while True:
 ```
 
 import json
+import os
 import urllib.request
 
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+API_KEY = os.getenv("GEMINI_API_KEY")
 MODEL = "gemini-3.6-flash"
 
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
