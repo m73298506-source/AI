@@ -4,10 +4,11 @@
 
 ```python
 import json
+import os
 
 ```
 
-> **Line 1:** Python ki built-in `json` module ko import karta hai, jo Python data (dictionaries/lists) ko JSON string mein badalne aur JSON ko waapas Python data mein convert karne ke kaam aata hai.
+> **Line 1:** Python ki built-in `json` aur `os` modules ko import karta hai. `os` module environment variables se safe key access karne ke kaam aata hai.
 
 ```python
 import urllib.request
@@ -17,11 +18,11 @@ import urllib.request
 > **Line 2:** `urllib.request` module import karta hai, jo bina kisi external library ke Python ke zariye internet par HTTP/HTTPS requests bhejne mein madad karta hai.
 
 ```python
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
 
 ```
 
-> **Line 3:** Ek variable `API_KEY` banata hai jisme Google Gemini API ko access karne ki secret authentication key store hoti hai.
+> **Line 3:** Security best practice: `API_KEY` ko environment variable (`GEMINI_API_KEY`) se load karta hai taaki secret keys code mein leak na ho.
 
 ```python
 MODEL = "gemini-3.6-flash"
@@ -180,9 +181,12 @@ while True:
 ```
 
 import json
+import os
 import urllib.request
 
-API_KEY = "AQ.Ab8RN6KwJegdZXfMv9YVhb4CJ8ozrxakgJLUd7V0_74symZohQ"
+# Security best practice: Never hardcode API keys or secrets in source code.
+# Store sensitive credentials in environment variables instead.
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = "gemini-3.6-flash"
 
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={API_KEY}"
